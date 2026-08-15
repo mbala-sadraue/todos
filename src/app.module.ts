@@ -19,6 +19,6 @@ export class AppModule implements NestModule {
 
     consumer.apply(
       LoggerMiddleware
-    ).forRoutes({path:'categories', method: RequestMethod.GET})
+    ).exclude('').forRoutes({path:'categories', method: RequestMethod.GET})
   }
 }

@@ -1,4 +1,4 @@
-import { Body, Controller, Get, HttpCode, Param, Post, Query, Redirect, Req, Request, Res } from '@nestjs/common';
+import { Body, Controller, Get, HttpCode, HttpException, HttpStatus, Param, ParseIntPipe, Post, Query, Redirect, Req, Request, Res } from '@nestjs/common';
 import { CategoryService } from './category.service';
 import { CategoryDto } from 'src/dto/category';
 
@@ -19,6 +19,8 @@ export class CategoryController {
     }
     @Get('/')
     findAll(): CategoryDto[] {
+
+        // throw new HttpException('FORBIDDEN',HttpStatus.FORBIDDEN)
         return this.categoryService.getCategories();
     }
 
@@ -39,7 +41,7 @@ export class CategoryController {
         return data
     }
     @Get('/:id')
-    findOne(@Req() request: Request, @Param('id') id: string): CategoryDto | null {
+    findOne(@Req() request: Request, @Param('id' ,ParseIntPipe) id: string): CategoryDto | null {
 
         return this.categoryService.getCategoryById(parseInt(id));
     }
