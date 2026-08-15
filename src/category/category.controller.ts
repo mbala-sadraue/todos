@@ -1,29 +1,14 @@
 import { Body, Controller, Get, HttpCode, Param, Post, Query, Redirect, Req, Request, Res } from '@nestjs/common';
+import { CategoryDto } from 'src/tdo/category';
+import { CategoryService } from './category.service';
 
 
 
-interface Category {
-    id: number;
-    name: string;
-}
-let categories: Category[] = [
-    {
-        id: 1,
-        name: 'Category 1'
-    },
-    {
-        id: 2,
-        name: 'Category 2'
-    },
-    {
-        id: 3,
-        name: 'Category 3'
-    },
 
-
-]
 @Controller('categories')
 export class CategoryController {
+
+    constructor(private categoryService: CategoryService){}
 
     @Get('/test/*')
     @HttpCode(401)
@@ -33,17 +18,13 @@ export class CategoryController {
         // return 'any route that starts with tes'
     }
     @Get('/')
-    findAll(): Category[] {
-        return categories;
+    findAll(): CategoryDto[] {
+        return this.categoryService.getCategories();
     }
 
     @Get('/query')
     queryCategories(@Query('query') query: string, @Query('name') nome: string, @Query('age') idade: string): any {
-        return {
-            query: query,
-            name: nome,
-            age: parseInt(idade)
-        };
+        return this.categoryService.getCategoriesByQuery(query)
     }
 
     @Get('/:id/:name')
@@ -58,18 +39,16 @@ export class CategoryController {
         return data
     }
     @Get('/:id')
-    findOne(@Req() request: Request, @Param('id') id: string): Category | string {
-        const category = categories.find((category: Category) => category.id == parseInt(id));
-        if (!category) {
-            return "null";
-        }
-        return category;
+    findOne(@Req() request: Request, @Param('id') id: string): CategoryDto | null {
+        
+        return this.categoryService.getCategoryById(parseInt(id));
     }
 
     @Post()
     createCategory(@Body() category: any): void {
+        
 
-        categories.push(category)
+       return this.categoryService.createCategory({data:category})
 
     }
 
