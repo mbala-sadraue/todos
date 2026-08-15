@@ -1,6 +1,6 @@
 import { Body, Controller, Get, HttpCode, Param, Post, Query, Redirect, Req, Request, Res } from '@nestjs/common';
-import { CategoryDto } from 'src/tdo/category';
 import { CategoryService } from './category.service';
+import { CategoryDto } from 'src/dto/category';
 
 
 
@@ -8,12 +8,12 @@ import { CategoryService } from './category.service';
 @Controller('categories')
 export class CategoryController {
 
-    constructor(private categoryService: CategoryService){}
+    constructor(private categoryService: CategoryService) { }
 
     @Get('/test/*')
     @HttpCode(401)
     @Redirect('https://nestjs.com', 301)
-    getAll(): any{
+    getAll(): any {
         return { url: 'https://docs.nestjs.com/v5/', statusCode: 301 };
         // return 'any route that starts with tes'
     }
@@ -40,15 +40,15 @@ export class CategoryController {
     }
     @Get('/:id')
     findOne(@Req() request: Request, @Param('id') id: string): CategoryDto | null {
-        
+
         return this.categoryService.getCategoryById(parseInt(id));
     }
 
     @Post()
     createCategory(@Body() category: any): void {
-        
 
-       return this.categoryService.createCategory({data:category})
+
+         this.categoryService.createCategory({ data: category })
 
     }
 

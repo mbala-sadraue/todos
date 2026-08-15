@@ -1,5 +1,5 @@
 import { Injectable } from "@nestjs/common";
-import { CategoryDto } from "src/tdo/category";
+import { CategoryDto } from "src/dto/category";
 
 @Injectable( {})
 
