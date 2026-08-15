@@ -1,6 +1,7 @@
-import { Body, Controller, Get, HttpCode, HttpException, HttpStatus, Param, ParseIntPipe, Post, Query, Redirect, Req, Request, Res } from '@nestjs/common';
+import { Body, Controller, Get, HttpCode, HttpException, HttpStatus, Param, ParseIntPipe, Post, Query, Redirect, Req, Request, Res, UsePipes } from '@nestjs/common';
 import { CategoryService } from './category.service';
 import { CategoryDto } from 'src/dto/category';
+import { ValidatePipe } from './validate.pipline';
 
 
 
@@ -41,18 +42,15 @@ export class CategoryController {
         return data
     }
     @Get('/:id')
-    findOne(@Req() request: Request, @Param('id' ,ParseIntPipe) id: string): CategoryDto | null {
+    findOne(@Req() request: Request, @Param('id', ParseIntPipe) id: string): CategoryDto | null {
 
         return this.categoryService.getCategoryById(parseInt(id));
     }
 
+
     @Post()
+    @UsePipes(new ValidatePipe)
     createCategory(@Body() category: any): void {
-
-
         this.categoryService.createCategory({ data: category })
-
     }
-
-
 }
