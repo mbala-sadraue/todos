@@ -48,7 +48,7 @@ export class CategoryController {
     createCategory(@Body() category: any): void {
 
 
-         this.categoryService.createCategory({ data: category })
+        this.categoryService.createCategory({ data: category })
 
     }
 
