@@ -1,6 +1,7 @@
 
-import { Controller, Get, Post , Body } from '@nestjs/common';
+import { Controller, Get, Post , Body, ParseIntPipe, Param, HttpException,HttpStatus } from '@nestjs/common';
 import { ProductService } from './product.service';
+import { ValidateIdNumberPipe } from './validate/validateIdPipe';
 
 @Controller('products')
 export class ProductController {
@@ -18,7 +19,20 @@ export class ProductController {
         this._productService.createProduct({data: productData})
     }
 
+    @Get('/:id')
 
+    findOne(@Param('id', ParseIntPipe)  id:  string){
+        
+
+        console.log(typeof(id))
+        
+
+        if(typeof (id)  != "number"){
+            throw new HttpException('Erro de algumas coisa', HttpStatus.FAILED_DEPENDENCY)
+        }
+
+
+    }
 
 
 }
