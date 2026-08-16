@@ -2,11 +2,13 @@ import { Global, MiddlewareConsumer, Module, NestModule, RequestMethod } from '@
 import { CategoryModule } from './category/category.module';
 import { CategoryService } from './category/category.service';
 import { LoggerMiddleware } from './logger.middleware';
+import { ProductModule } from './product/product.module';
 
 @Global()
 @Module({
   imports: [
-    CategoryModule
+    CategoryModule,
+    ProductModule
   ],
   controllers: [],
   providers: [
