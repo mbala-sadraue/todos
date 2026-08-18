@@ -17,8 +17,6 @@ export class CategoryService{
             id: 3,
             name: 'Category 3'
         },
-    
-    
     ]
 
 

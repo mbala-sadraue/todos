@@ -1,12 +1,16 @@
-import { Body, Controller, Get, HttpCode, HttpException, HttpStatus, Param, ParseIntPipe, Post, Query, Redirect, Req, Request, Res, UsePipes } from '@nestjs/common';
+import { Body, Controller, Get, HttpCode, HttpException, HttpStatus, Param, ParseIntPipe, Post, Query, Redirect, Req, Request, UseGuards, UsePipes } from '@nestjs/common';
 import { CategoryService } from './category.service';
 import { CategoryDto } from 'src/dto/category';
 import { ValidatePipe } from './validate.pipline';
+import { RoleGuard } from 'src/auh/role.guard';
+import { Roles } from 'src/role/roles.decorator';
+import { User } from 'src/decorators/user.decorator';
 
 
 
 
 @Controller('categories')
+// @UseGuards(RoleGuard)
 export class CategoryController {
 
     constructor(private categoryService: CategoryService) { }
@@ -19,11 +23,15 @@ export class CategoryController {
         // return 'any route that starts with tes'
     }
     @Get('/')
-    findAll(): CategoryDto[] {
+    @UseGuards(RoleGuard)
+    @Roles(['admin'])
+    findAll(@User('lastName') user: any): CategoryDto[] {
 
+        console.log('User ',user)
         // throw new HttpException('FORBIDDEN',HttpStatus.FORBIDDEN)
         return this.categoryService.getCategories();
     }
+
 
     @Get('/query')
     queryCategories(@Query('query') query: string, @Query('name') nome: string, @Query('age') idade: string): any {
@@ -54,3 +62,8 @@ export class CategoryController {
         this.categoryService.createCategory({ data: category })
     }
 }
+
+function Guard(): (target: typeof CategoryController) => void | typeof CategoryController {
+    throw new Error('Function not implemented.');
+}
+

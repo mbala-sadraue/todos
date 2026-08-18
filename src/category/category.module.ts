@@ -11,7 +11,11 @@ import { CategoryService } from './category.service';
         CategoryController
     ],
     providers:[
-        CategoryService,
+        // CategoryService,
+        {
+            provide: CategoryService,
+            useClass: CategoryService
+        }
     ]
     
 })

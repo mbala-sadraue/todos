@@ -1,6 +1,6 @@
 import { Global, MiddlewareConsumer, Module, NestModule, RequestMethod } from '@nestjs/common';
 import { CategoryModule } from './category/category.module';
-import { CategoryService } from './category/category.service';
+// import { CategoryService } from './category/category.service';
 import { LoggerMiddleware } from './logger.middleware';
 import { ProductModule } from './product/product.module';
 
