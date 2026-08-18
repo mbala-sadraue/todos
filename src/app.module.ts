@@ -3,12 +3,15 @@ import { CategoryModule } from './category/category.module';
 // import { CategoryService } from './category/category.service';
 import { LoggerMiddleware } from './logger.middleware';
 import { ProductModule } from './product/product.module';
+import { UserModule } from './user/user.module';
 
 @Global()
 @Module({
   imports: [
     CategoryModule,
-    ProductModule
+    ProductModule,
+    UserModule,
+   
   ],
   controllers: [],
   providers: [
