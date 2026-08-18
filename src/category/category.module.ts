@@ -1,23 +1,44 @@
-import{ Module}  from '@nestjs/common';
+import { Module } from '@nestjs/common';
 import { CategoryController } from './category.controller';
 import { CategoryService } from './category.service';
 
+const categoryServiceProvider = {
+    provide: CategoryService,
+    useClass: CategoryService
+}
+const CATEGORY_REPOSITORY = Symbol('CATEGORY_REPOSITORY')
 @Module({
 
-    imports:[
-         
+    imports: [
+
     ],
-    controllers:[
+    controllers: [
         CategoryController
     ],
-    providers:[
+    providers: [
         // CategoryService,
+        categoryServiceProvider,
         {
-            provide: CategoryService,
-            useClass: CategoryService
+            provide: CATEGORY_REPOSITORY,
+            useValue: 'CATEGORY_REPOSITORY'
+        }, {
+            provide: 'connection',
+            useValue: {
+                'database': 'test',
+                url: 'localhost',
+                port: 3306,
+                root: 'root',
+                password: 'password'
+            }
+        },
+        {
+            provide: 'ASYNC_CONNECTION',
+            useFactory: async () =>{
+                return {}
+            }
         }
     ]
-    
+
 })
 
-export class CategoryModule{}
+export class CategoryModule { }
