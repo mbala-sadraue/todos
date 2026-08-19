@@ -4,6 +4,7 @@ import { CategoryModule } from './category/category.module';
 import { LoggerMiddleware } from './logger.middleware';
 import { ProductModule } from './product/product.module';
 import { UserModule } from './user/user.module';
+import{TypeOrmModule } from '@nestjs/typeorm'
 
 @Global()
 @Module({
@@ -11,6 +12,16 @@ import { UserModule } from './user/user.module';
     CategoryModule,
     ProductModule,
     UserModule,
+    TypeOrmModule.forRoot({
+      type:'mysql',
+      host:'localhost',
+      'port':3306,
+      username: 'root',
+      password: 'mbala935',
+      database: 'todo',
+      entities: [],
+      synchronize: true
+    })
    
   ],
   controllers: [],
