@@ -1,27 +1,28 @@
 import { CreateUserDto } from "../dto/create-user.dto";
+import { UserInterface } from "../interface/user.interface";
 
-export class User {
+export class User implements UserInterface {
+  id!: string;
 
-    id!: string;
-     
-    firstName!: string;
+  firstName!: string;
 
-    lastName!: string;
+  lastName!: string;
 
-    email!: string;
+  email!: string;
 
-    emailVerify!: boolean;
+  emailVerify!: boolean;
 
-    role!: string[];
+  role!: string[];
 
-    static  convertToUser (createUserDto: CreateUserDto) : User {
 
-     const user = new User()
-     user.firstName = createUserDto.firstName
-     user.lastName = createUserDto.lastName
-     user.email = createUserDto.email
-     user.role = createUserDto.role
-     user.emailVerify = createUserDto.emailVerify
-     return user;
+  static convertToUser(createUserDto: CreateUserDto): User {
+
+    const user = new User()
+    user.firstName = createUserDto.firstName
+    user.lastName = createUserDto.lastName
+    user.email = createUserDto.email
+    user.role = createUserDto.role
+    user.emailVerify = createUserDto.emailVerify
+    return user;
   }
 }

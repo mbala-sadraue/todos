@@ -11,6 +11,7 @@ export class UserRepository {
     const user =  User.convertToUser(createUserDto);
     user.id = randomUUID()
      users.push(user);
+     return user;
   }
 
   findAll(): User[] {

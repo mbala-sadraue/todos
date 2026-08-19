@@ -1,6 +1,7 @@
 import { IsArray, IsBoolean, IsString, } from "class-validator";
+import { UserInterface } from "../interface/user.interface";
 
-export class CreateUserDto {
+export class CreateUserDto  implements Partial<UserInterface>{
     
     @IsString()
     firstName!: string;
