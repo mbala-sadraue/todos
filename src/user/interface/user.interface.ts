@@ -10,6 +10,8 @@ export abstract class UserInterface {
 
     emailVerify!: boolean;
 
+    salt!:string;
+
     role!: string[];
 
 }

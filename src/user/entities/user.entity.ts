@@ -11,6 +11,8 @@ export class User implements UserInterface {
   email!: string;
 
   emailVerify!: boolean;
+  
+  salt!: string;
 
   role!: string[];
 
