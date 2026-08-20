@@ -10,7 +10,7 @@ import { User } from './entities/user.entity';
   providers: [
     {
       provide:'USER_REPOSITORY',
-      useFactory: async (dataSource:DataSource) =>{ dataSource.getRepository(User)},
+      useFactory: async (dataSource:DataSource) => dataSource.getRepository(User),
       inject:['DATA_SOURCE']
     },
     

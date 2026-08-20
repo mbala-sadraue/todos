@@ -13,5 +13,6 @@ export abstract class UserInterface {
     salt!:string;
 
     role!: string[];
+    
 
 }

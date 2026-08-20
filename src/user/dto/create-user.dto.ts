@@ -1,21 +1,31 @@
-import { IsArray, IsBoolean, IsString, } from "class-validator";
+
+import { Exclude, Expose } from 'class-transformer';import { IsArray, IsBoolean, IsString, } from "class-validator";
 import { UserInterface } from "../interface/user.interface";
 
-export class CreateUserDto  implements Partial<UserInterface>{
-    
+export class CreateUserDto implements Partial<UserInterface> {
+
     @IsString()
     firstName!: string;
 
     @IsString()
     lastName!: string;
-    
+
     @IsString()
-    email!:string;
-    
+    email!: string;
+
     @IsBoolean()
     emailVerify!: boolean;
 
     @IsArray()
     role!: string[];
+
+
+    // Oculta o campo 'salt' na conversão do DTO
+    // @Exclude()
+    // salt: string;
+
+    constructor(partial: Partial<UserInterface>) {
+        Object.assign(this, partial);
+    }
 
 }

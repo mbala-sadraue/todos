@@ -1,31 +1,76 @@
-import { Inject, Injectable } from '@nestjs/common';
+import { Inject, Injectable, NotFoundException } from '@nestjs/common';
 import { CreateUserDto } from './dto/create-user.dto';
 import { UpdateUserDto } from './dto/update-user.dto';
 import { UserRepository } from './user.repository';
-import { Repository } from 'typeorm';
+import { Repository, } from 'typeorm';
 import { User } from './entities/user.entity';
+import { plainToInstance } from 'class-transformer';
+import { UserResponseDto } from './dto/user.repository.dto';
 
 @Injectable()
 export class UserService {
    constructor(@Inject('USER_REPOSITORY') private _userRepository: Repository<User>){}
 
-  create(createUserDto: CreateUserDto) {
-    return this._userRepository.create(createUserDto);
+  async create(createUserDto: CreateUserDto) {
+    const  user = await this._userRepository.create(createUserDto);
+    const createUser  = await this._userRepository.save(user)
+
+    return this.mapToDto(createUser);
   }
 
-  findAll() {
-    return this._userRepository.find();
+// FIND ALL
+  async findAll(): Promise<UserResponseDto[]> {
+    const users = await this._userRepository.find();
+    return users.map((user) => this.mapToDto(user));
   }
 
-  findOne(id: number) {
-    // return this._userRepository.findOne(id);
+  // FIND ONE BY ID
+  async findOne(id: string): Promise<UserResponseDto> {
+    const user = await this._userRepository.findOneBy({ id });
+
+    if (!user) {
+      throw new NotFoundException(`Usuário com ID "${id}" não encontrado.`);
+    }
+
+    return this.mapToDto(user);
   }
 
-  update(id: number, updateUserDto: UpdateUserDto) {
-    return  this._userRepository.update(id, updateUserDto);
+  // UPDATE
+  async update(id: string, updateUserDto: UpdateUserDto): Promise<UserResponseDto> {
+    // 1. Verifica se o registro existe
+    const user = await this._userRepository.findOneBy({ id });
+
+    if (!user) {
+      throw new NotFoundException(`Usuário com ID "${id}" não encontrado.`);
+    }
+
+    // 2. Mescla as alterações no usuário existente
+    this._userRepository.merge(user, updateUserDto);
+
+    // 3. Salva no banco de dados
+    const updatedUser = await this._userRepository.save(user);
+
+    return this.mapToDto(updatedUser);
   }
 
-  remove(id: number) {
-    // return this._userRepository.remove(id);
+  // REMOVE
+  async remove(id: string): Promise<{ message: string }> {
+    const user = await this._userRepository.findOneBy({ id });
+
+    if (!user) {
+      throw new NotFoundException(`Usuário com ID "${id}" não encontrado.`);
+    }
+
+    await this._userRepository.remove(user);
+
+    return { message: `Usuário com ID "${id}" removido com sucesso.` };
+  }
+
+
+  // Função auxiliar para mapear de Entity -> DTO
+  private mapToDto(user: User): UserResponseDto {
+    return plainToInstance(UserResponseDto, user, {
+      excludeExtraneousValues: false, // Mantém todas as propriedades do DTO
+    });
   }
 }

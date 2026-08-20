@@ -15,13 +15,13 @@ export class User implements UserInterface {
   @Column({length:50})
   lastName!: string;
   
-  @Column({length:20})
+  @Column({length:20,unique:true})
   email!: string;
 
   @Column({default:false})
   emailVerify!: boolean;
 
-  @Column({})
+  @Column({nullable:true})
   salt!: string;
  
   @Column('simple-json')
