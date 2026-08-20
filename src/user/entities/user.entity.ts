@@ -6,25 +6,26 @@ import {  Column, Entity, PrimaryGeneratedColumn } from 'typeorm'
 @Entity()
 export class User implements UserInterface {
   
-  @PrimaryGeneratedColumn()
+  @PrimaryGeneratedColumn('uuid')
   id!: string;
 
-  @Column({})
+  @Column({length:50})
   firstName!: string;
   
-  @Column({})
+  @Column({length:50})
   lastName!: string;
   
-  @Column({})
+  @Column({length:20})
   email!: string;
 
-  @Column({})
+  @Column({default:false})
   emailVerify!: boolean;
+
   @Column({})
   salt!: string;
  
-  @Column({})
-  role!: string[];
+  @Column('simple-json')
+  role: string[] = ['user'];
 
 
   static convertToUser(createUserDto: CreateUserDto): User {
