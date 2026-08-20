@@ -1,7 +1,6 @@
 import { Inject, Injectable, NotFoundException } from '@nestjs/common';
 import { CreateUserDto } from './dto/create-user.dto';
 import { UpdateUserDto } from './dto/update-user.dto';
-import { UserRepository } from './user.repository';
 import { Repository, } from 'typeorm';
 import { User } from './entities/user.entity';
 import { plainToInstance } from 'class-transformer';
@@ -12,7 +11,7 @@ export class UserService {
    constructor(@Inject('USER_REPOSITORY') private _userRepository: Repository<User>){}
 
   async create(createUserDto: CreateUserDto) {
-    const  user = await this._userRepository.create(createUserDto);
+    const  user =  this._userRepository.create(createUserDto);
     const createUser  = await this._userRepository.save(user)
 
     return this.mapToDto(createUser);

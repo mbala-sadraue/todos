@@ -1,12 +1,10 @@
 import { Module } from '@nestjs/common';
 import { CategoryController } from './category.controller';
 import { CategoryService } from './category.service';
+import { DataSource } from 'typeorm';
+import { Category } from './entity/category.entity';
 
-const categoryServiceProvider = {
-    provide: CategoryService,
-    useClass: CategoryService
-}
-const CATEGORY_REPOSITORY = Symbol('CATEGORY_REPOSITORY')
+// export const CATEGORY_REPOSITORY = Symbol('CATEGORY_REPOSITORY')
 @Module({
 
     imports: [
@@ -16,27 +14,13 @@ const CATEGORY_REPOSITORY = Symbol('CATEGORY_REPOSITORY')
         CategoryController
     ],
     providers: [
-        // CategoryService,
-        categoryServiceProvider,
         {
-            provide: CATEGORY_REPOSITORY,
-            useValue: 'CATEGORY_REPOSITORY'
-        }, {
-            provide: 'connection',
-            useValue: {
-                'database': 'test',
-                url: 'localhost',
-                port: 3306,
-                root: 'root',
-                password: 'password'
-            }
+            provide:"CATEGORY_REPOSITORY",
+            useFactory: async (dataSource:DataSource) => dataSource.getRepository(Category),
+                 inject:['DATA_SOURCE']
+
         },
-        {
-            provide: 'ASYNC_CONNECTION',
-            useFactory: async () =>{
-                return {}
-            }
-        }
+        CategoryService
     ]
 
 })

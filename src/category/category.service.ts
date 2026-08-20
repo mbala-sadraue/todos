@@ -1,53 +1,39 @@
-import { Injectable } from "@nestjs/common";
+import { Injectable, Inject } from "@nestjs/common";
 import { CategoryDto } from "src/dto/category";
+import { Repository } from "typeorm";
+import { Category } from "./entity/category.entity";
+// import { CATEGORY_REPOSITORY } from "./category.module";
 
-@Injectable( {})
+@Injectable({})
 
-export class CategoryService{
-    private  categories: CategoryDto[] = [
-        {
-            id: 1,
-            name: 'Category 1'
-        },
-        {
-            id: 2,
-            name: 'Category 2'
-        },
-        {
-            id: 3,
-            name: 'Category 3'
-        },
-    ]
+export class CategoryService {
+
+    constructor(@Inject("CATEGORY_REPOSITORY") private _categoryRepository: Repository<Category>) { }
 
 
 
-    public getCategories () : CategoryDto[]  {
-        return this.categories;
-    }
 
-    public createCategory({ data}: {data: any}) : void{
+    public find(){
 
-        this.categories.push(data)
+        return this._categoryRepository.find();
     }
 
 
-    public getCategoryById(id : number) : CategoryDto | null {
-        const category  = this.categories.find( (item )  => item.id == id)
-        if(!category)
-            return null;
-        return category
-    }
+
+    // public getCategories(): any {
+    //     return this._categoryRepository.find();
+    // }
+
+    // public async createCategory({ data }: { data: any }): Promise<any> {
+
+    //     const category = this._categoryRepository.create(data)
+    //     const createCategory = await this._categoryRepository.save(category)
+
+    //     return createCategory;
+    // }
 
 
-    public getCategoriesByQuery (query: string ) : string{
-        return query;
+ 
 
-    }
-
-
-    public  deleteCategory (id:number): void {
-        const categoriesNew  = this.categories.filter((item ) => item.id != id);
-        this.categories = categoriesNew;
-    }
 
 }
