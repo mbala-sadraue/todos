@@ -1,4 +1,5 @@
 
+import { UserSubscriber } from 'src/user/user.subscriber';
 import { DataSource } from 'typeorm';
 
 export const databaseProviders = [
@@ -12,6 +13,9 @@ export const databaseProviders = [
         username: 'root',
         password: 'mbala935',
         database: 'todo',
+        subscribers:[
+          UserSubscriber
+        ],
         entities: [
             __dirname + '/../**/*.entity{.ts,.js}',
         ],

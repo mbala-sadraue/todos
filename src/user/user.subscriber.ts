@@ -1,4 +1,4 @@
-import { EntitySubscriberInterface, EventSubscriber, LoadEvent, RecoverEvent } from "typeorm";
+import { EntitySubscriberInterface, EventSubscriber, InsertEvent, LoadEvent, RecoverEvent, UpdateEvent } from "typeorm";
 import { User } from "./entities/user.entity";
 
 
@@ -11,7 +11,7 @@ export class UserSubscriber  implements EntitySubscriberInterface<User>  {
     }
 
     afterLoad(entity: User, event?: LoadEvent<User> | undefined): Promise<any> | void {
-        console.log("Load  user")
+        console.log("Load  user", entity)
     }
 
     beforeRecover(event: RecoverEvent<User>): Promise<any> | void {
@@ -19,6 +19,21 @@ export class UserSubscriber  implements EntitySubscriberInterface<User>  {
         
     }
 
+    afterUpdate(event: UpdateEvent<User>): Promise<any> | void {
+        
+        console.log("******* afterUpdate")
+        
+    }
+
+    afterInsert(event: InsertEvent<User>): Promise<any> | void {
+        console.log("******* afterInsert ", event.metadata)
+        
+    }
+
+    beforeInsert(event: InsertEvent<User>): Promise<any> | void {
+        console.log("******* beforeInsert ", event.metadata) 
+        
+    }
 
 
 
