@@ -6,6 +6,8 @@ import { ProductModule } from './product/product.module';
 import { UserModule } from './user/user.module';
 import{TypeOrmModule } from '@nestjs/typeorm'
 import { DatabaseModule } from './datasource/database.module';
+import { RoleResolver } from './role/role.resolver';
+import { RoleModule } from './role/role.module';
 
 @Global()
 @Module({
@@ -14,6 +16,7 @@ import { DatabaseModule } from './datasource/database.module';
     ProductModule,
     UserModule,
     DatabaseModule,
+    RoleModule,
     // TypeOrmModule.forRoot({
     //   type:'mysql',
     //   host:'localhost',
@@ -29,7 +32,7 @@ import { DatabaseModule } from './datasource/database.module';
   controllers: [],
   providers: [
    
-  ],
+  RoleResolver],
 })
 export class AppModule implements NestModule {
 
