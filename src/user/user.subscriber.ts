@@ -12,7 +12,7 @@ export class UserSubscriber  implements EntitySubscriberInterface<User>  {
     }
 
     afterLoad(entity: User, event?: LoadEvent<User> | undefined): Promise<any> | void {
-        console.log("Load  user", entity)
+        // console.log("Load  user", entity)
     }
 
     beforeRecover(event: RecoverEvent<User>): Promise<any> | void {
@@ -35,26 +35,21 @@ export class UserSubscriber  implements EntitySubscriberInterface<User>  {
         
     }
 
-    beforeInsert(event: InsertEvent<User>): Promise<any> | void {
-       this._hashInsertPassword(event) 
-        
+    async beforeInsert(event: InsertEvent<User>) {
+        console.log("******* event")
+      await  this._hashInsertPassword(event) 
     }
 
 
      async  _hashInsertPassword(event:InsertEvent<User>){
-
         const user = event.entity;
         await this._hashPassword(user)
-
         return ;
     }
 
    async  _hashPassword(user:User){
-
         user.salt = await CryptUtil.generateSalt();
-
         user.password = await CryptUtil.hashPassword(user.password, user.salt)
-
     }
 
 

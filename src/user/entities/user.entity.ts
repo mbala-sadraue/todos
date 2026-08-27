@@ -39,6 +39,7 @@ export class User implements UserInterface {
     user.email = createUserDto.email
     user.role = createUserDto.role
     user.emailVerify = createUserDto.emailVerify
+    user.password = createUserDto.password;
     return user;
   }
 }

@@ -11,6 +11,7 @@ export class UserController {
   // @UsePipes(new ZodValidationPipe(userCreateSchema))
   @UsePipes(ValidationPipe)
   create(@Body() createUserDto: CreateUserDto) {
+    // return createUserDto;
     return this.userService.create(createUserDto);
   }
 

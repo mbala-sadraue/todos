@@ -21,7 +21,6 @@ export class CreateUserDto implements Partial<UserInterface> {
   
     
 
-    @Exclude()
     @IsString()
     password!:string
 
