@@ -8,7 +8,7 @@ import { RoleResponseDto } from './dto/role.repository.dto';
 
 @Injectable()
 export class RoleService {
-   constructor(@Inject('USER_REPOSITORY') private _roleRepository: Repository<Role>){}
+   constructor(@Inject('ROLE_REPOSITORY') private _roleRepository: Repository<Role>){}
 
   async create(createRoleDto: CreateRoleDto) {
     const  role =  this._roleRepository.create(createRoleDto);

@@ -6,7 +6,6 @@ import { ProductModule } from './product/product.module';
 import { UserModule } from './user/user.module';
 import{TypeOrmModule } from '@nestjs/typeorm'
 import { DatabaseModule } from './datasource/database.module';
-import { RoleResolver } from './role/role.resolver';
 import { RoleModule } from './role/role.module';
 
 @Global()
@@ -30,9 +29,7 @@ import { RoleModule } from './role/role.module';
    
   ],
   controllers: [],
-  providers: [
-   
-  RoleResolver],
+  providers: [],
 })
 export class AppModule implements NestModule {
 

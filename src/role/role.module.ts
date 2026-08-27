@@ -2,7 +2,7 @@ import { Module } from '@nestjs/common';
 import { RoleService } from './role.service';
 import { RoleController } from './role.controller';
 import { DataSource } from 'typeorm';
-import { User } from 'src/user/entities/user.entity';
+import { Role } from './entities/role.entity';
 
 @Module({
   controllers: [RoleController],
@@ -11,7 +11,7 @@ import { User } from 'src/user/entities/user.entity';
     provide:'ROLE_REPOSITORY',
     useFactory: async (dataSource: DataSource) =>{
 
-      return dataSource.getRepository(User)
+      return dataSource.getRepository(Role)
 
     },
 
