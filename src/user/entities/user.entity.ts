@@ -22,6 +22,9 @@ export class User implements UserInterface {
   emailVerify!: boolean;
 
   @Column({nullable:true})
+  password!: string;
+  
+  @Column({nullable:true})
   salt!: string;
  
   @Column('simple-json')

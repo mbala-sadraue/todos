@@ -2,28 +2,22 @@ import * as bcrypt from 'bcrypt';
 
 export abstract class CryptUtil {
 
-   static async  generateSalt (): Promise<string>{
+    static async generateSalt(): Promise<string> {
 
         return bcrypt.genSalt();
     }
 
-    static async hashPassword(password:string, salt:string): Promise<string>{
+    static async hashPassword(password: string, salt: string): Promise<string> {
         return bcrypt.hash(password, salt)
 
     }
 
     static async validatePassword(
-        passwordPlain:string,
-        passwordCrypt:string,
-        salt:string
-    ){
-
-
-        const hash = await this.hashPassword(passwordPlain,salt)
-
+        passwordPlain: string,
+        passwordCrypt: string,
+        salt: string
+    ) {
+        const hash = await this.hashPassword(passwordPlain, salt)
         return hash === passwordCrypt;
-
-
-
     }
 }

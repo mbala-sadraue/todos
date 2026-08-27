@@ -18,6 +18,12 @@ export class CreateUserDto implements Partial<UserInterface> {
 
     @IsArray()
     role!: string[];
+  
+    
+
+    @Exclude()
+    @IsString()
+    password!:string
 
 
     // Oculta o campo 'salt' na conversão do DTO

@@ -1,5 +1,6 @@
 import { EntitySubscriberInterface, EventSubscriber, InsertEvent, LoadEvent, RecoverEvent, UpdateEvent } from "typeorm";
 import { User } from "./entities/user.entity";
+import { CryptUtil } from "common/utils/crypt.util";
 
 
 @EventSubscriber()
@@ -18,6 +19,10 @@ export class UserSubscriber  implements EntitySubscriberInterface<User>  {
         console.log("******* beforeRecover")
         
     }
+    beforeUpdate(event: UpdateEvent<User>): Promise<any> | void {
+    //    this._hashInsertPassword(event) ;
+        
+    }
 
     afterUpdate(event: UpdateEvent<User>): Promise<any> | void {
         
@@ -31,8 +36,25 @@ export class UserSubscriber  implements EntitySubscriberInterface<User>  {
     }
 
     beforeInsert(event: InsertEvent<User>): Promise<any> | void {
-        console.log("******* beforeInsert ", event.metadata) 
+       this._hashInsertPassword(event) 
         
+    }
+
+
+     async  _hashInsertPassword(event:InsertEvent<User>){
+
+        const user = event.entity;
+        await this._hashPassword(user)
+
+        return ;
+    }
+
+   async  _hashPassword(user:User){
+
+        user.salt = await CryptUtil.generateSalt();
+
+        user.password = await CryptUtil.hashPassword(user.password, user.salt)
+
     }
 
 
