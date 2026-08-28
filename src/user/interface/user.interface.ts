@@ -1,3 +1,5 @@
+import { UserRole } from "src/user-role/entities/user-role.entity";
+
 export abstract class UserInterface {
 
     id!: string;
@@ -12,7 +14,7 @@ export abstract class UserInterface {
 
     salt!:string;
 
-    role!: string[];
+    userRoles!: UserRole[];
     
 
 }

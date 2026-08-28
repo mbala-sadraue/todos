@@ -1,6 +1,7 @@
+import { UserRole } from "src/user-role/entities/user-role.entity";
 import { CreateUserDto } from "../dto/create-user.dto";
 import { UserInterface } from "../interface/user.interface";
-import {  Column, Entity, PrimaryGeneratedColumn } from 'typeorm'
+import {  Column, Entity, OneToMany, PrimaryGeneratedColumn } from 'typeorm'
 
 
 @Entity()
@@ -27,8 +28,11 @@ export class User implements UserInterface {
   @Column({nullable:true})
   salt!: string;
  
-  @Column('simple-json')
-  role: string[] = ['user'];
+  // @Column('simple-json')
+  // userRoles: string[] = ['user'];
+
+  @OneToMany(() => UserRole, userRole => userRole.user)
+  userRoles!:UserRole[]
 
 
   static convertToUser(createUserDto: CreateUserDto): User {
@@ -37,7 +41,7 @@ export class User implements UserInterface {
     user.firstName = createUserDto.firstName
     user.lastName = createUserDto.lastName
     user.email = createUserDto.email
-    user.role = createUserDto.role
+    // user.userRoles = createUserDto.role
     user.emailVerify = createUserDto.emailVerify
     user.password = createUserDto.password;
     return user;

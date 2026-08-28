@@ -1,4 +1,4 @@
-import { Column, Entity, PrimaryGeneratedColumn } from "typeorm";
+import { Column, Entity, JoinTable, OneToMany, PrimaryGeneratedColumn } from "typeorm";
 
 @Entity()
 export class Role {
@@ -8,4 +8,9 @@ id!: string;
 
 @Column({length:20})
 name! : string 
+
+
+// @JoinTable()
+@OneToMany(() => Role, role => role.userRoles)
+userRoles! : Role[] 
 }

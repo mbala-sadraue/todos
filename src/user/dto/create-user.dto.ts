@@ -16,8 +16,8 @@ export class CreateUserDto implements Partial<UserInterface> {
     @IsBoolean()
     emailVerify!: boolean;
 
-    @IsArray()
-    role!: string[];
+    // @IsArray()
+    // userRoles!: string[];
   
     
 
