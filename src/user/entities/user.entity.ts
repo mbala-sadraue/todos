@@ -22,7 +22,7 @@ export class User implements UserInterface {
   @Column({default:false})
   emailVerify!: boolean;
 
-  @Column('citext')
+  @Column('text')
   username!:string;
   @Column({nullable:true})
   password!: string;

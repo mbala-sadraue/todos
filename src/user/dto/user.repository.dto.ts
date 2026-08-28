@@ -1,5 +1,6 @@
 import { Exclude, Expose } from 'class-transformer';
 import { UserInterface } from '../interface/user.interface';
+import { UserRole } from 'src/user-role/entities/user-role.entity';
 
 export class UserResponseDto implements UserInterface {
   id!: string;
@@ -19,4 +20,5 @@ export class UserResponseDto implements UserInterface {
   constructor(partial: Partial<UserResponseDto>) {
     Object.assign(this, partial);
   }
+  userRoles!: UserRole[];
 }
