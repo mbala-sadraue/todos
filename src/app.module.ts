@@ -8,6 +8,7 @@ import{TypeOrmModule } from '@nestjs/typeorm'
 import { DatabaseModule } from './datasource/database.module';
 import { RoleModule } from './role/role.module';
 import { UserRoleModule } from './user-role/user-role.module';
+import { AuthModule } from './auth/auth.module';
 
 @Global()
 @Module({
@@ -18,6 +19,7 @@ import { UserRoleModule } from './user-role/user-role.module';
     DatabaseModule,
     RoleModule,
     UserRoleModule,
+    AuthModule,
     // TypeOrmModule.forRoot({
     //   type:'mysql',
     //   host:'localhost',

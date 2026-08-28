@@ -5,6 +5,7 @@ import { Repository, } from 'typeorm';
 import { User } from './entities/user.entity';
 import { plainToInstance } from 'class-transformer';
 import { UserResponseDto } from './dto/user.repository.dto';
+import { CryptUtil } from 'common/utils/crypt.util';
 
 @Injectable()
 export class UserService {
@@ -63,6 +64,23 @@ export class UserService {
     await this._userRepository.remove(user);
 
     return { message: `Usuário com ID "${id}" removido com sucesso.` };
+  }
+
+
+  async  validateUserPassword(username:string, password:string){
+
+    const user = await this._userRepository.findOne({
+      where:{username}
+    });
+
+
+    if(user  && await (CryptUtil.validatePassword(password, user.password, user.salt))){
+
+      return plainToInstance(UserResponseDto,user)
+
+    }else{
+      return null;
+    }
   }
 
 

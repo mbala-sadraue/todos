@@ -22,6 +22,8 @@ export class User implements UserInterface {
   @Column({default:false})
   emailVerify!: boolean;
 
+  @Column('citext')
+  username!:string;
   @Column({nullable:true})
   password!: string;
   
