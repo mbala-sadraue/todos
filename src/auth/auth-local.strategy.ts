@@ -9,9 +9,10 @@ export class AuthLocalStrategy  extends  PassportStrategy(Strategy){
     constructor(){
         super()
     }
-    validate(username:string, password:string): unknown {
+    async validate(username:string, password:string) {
         return true;
     }
+
 
 
 }
