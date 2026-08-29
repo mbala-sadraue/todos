@@ -7,7 +7,7 @@ export class AuthController {
     @Post('signIn')
     signIn(@Request() req: any){
         return {
-            user: req.user
+            user: "req"
         };
     }
 
