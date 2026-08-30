@@ -12,7 +12,4 @@ export class AuthLocalStrategy  extends  PassportStrategy(Strategy){
     async validate(username:string, password:string) {
         return true;
     }
-
-
-
 }

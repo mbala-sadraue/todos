@@ -5,9 +5,9 @@ import { AuthGuard } from "@nestjs/passport";
 export class AuthController {
     @UseGuards(AuthGuard('local'))
     @Post('signIn')
-    signIn(@Request() req: any){
+    signIn(@Request() req: Request){
         return {
-            user: "req"
+            user: 'user mais user'
         };
     }
 
