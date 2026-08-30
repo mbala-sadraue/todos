@@ -5,8 +5,8 @@ import { AuthLocalStrategy } from './auth-local.strategy';
 import { UserModule } from 'src/user/user.module';
 
 @Module({
-  imports:[UserModule],
-  controllers:[AuthController],
+  imports: [UserModule],
+  controllers: [AuthController],
   providers: [AuthService, AuthLocalStrategy]
 })
-export class AuthModule {}
+export class AuthModule { }
