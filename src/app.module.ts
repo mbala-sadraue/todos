@@ -9,6 +9,8 @@ import { DatabaseModule } from './datasource/database.module';
 import { RoleModule } from './role/role.module';
 import { UserRoleModule } from './user-role/user-role.module';
 import { AuthModule } from './auth/auth.module';
+import { ConfigModule } from '@nestjs/config';
+import { jwtConfig } from './config/jwt.config';
 
 @Global()
 @Module({
@@ -20,6 +22,10 @@ import { AuthModule } from './auth/auth.module';
     RoleModule,
     UserRoleModule,
     AuthModule,
+    ConfigModule.forRoot({
+    isGlobal:true,
+    load:[jwtConfig]
+    })
     // TypeOrmModule.forRoot({
     //   type:'mysql',
     //   host:'localhost',
