@@ -1,10 +1,11 @@
 import { UserRole } from "src/user-role/entities/user-role.entity";
 import { CreateUserDto } from "../dto/create-user.dto";
 import { UserInterface } from "../interface/user.interface";
-import {  Column, Entity, OneToMany, PrimaryGeneratedColumn } from 'typeorm'
+import {  Column, Entity, OneToMany, PrimaryGeneratedColumn, Unique } from 'typeorm'
 
 
 @Entity()
+@Unique(['email'])
 export class User implements UserInterface {
   
   @PrimaryGeneratedColumn('uuid')
@@ -22,8 +23,8 @@ export class User implements UserInterface {
   @Column({default:false})
   emailVerify!: boolean;
 
-  @Column('text')
-  username!:string;
+  // @Column('text')
+  // username!:string;
   @Column({nullable:true})
   password!: string;
   

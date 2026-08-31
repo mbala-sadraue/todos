@@ -70,7 +70,7 @@ export class UserService {
   async  validateUserPassword(username:string, password:string){
 
     const user = await this._userRepository.findOne({
-      where:{username}
+      where:{email:username}
     });
 
 
