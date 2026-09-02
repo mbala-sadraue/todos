@@ -22,7 +22,9 @@ export class UserService {
   async findAll(): Promise<UserResponseDto[]> {
     const users = await this._userRepository.find({
       relations:{
-        userRoles:true
+        userRoles:{
+          role:true
+        }
       }  
     });
     return users.map((user) => this.mapToDto(user));
