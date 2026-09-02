@@ -13,15 +13,19 @@ export class UserRole implements UserRoleInterface {
 
 
     @Column()
-    userId!:string;
+    userId!: string;
 
     @Column()
-    roleId! :string;
+    roleId!: string;
+
+    // @Column()
+    // name!: string;
 
 
-    @ManyToOne (( ) => User, user => user.userRoles )
+
+    @ManyToOne(() => User, user => user.userRoles)
     user!: User
 
-    @ManyToOne (()=> Role, role => role.userRoles)
-    role!:Role
+    @ManyToOne(() => Role, role => role.userRoles)
+    role!: Role
 }

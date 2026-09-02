@@ -2,6 +2,7 @@ import { UserRole } from "src/user-role/entities/user-role.entity";
 import { CreateUserDto } from "../dto/create-user.dto";
 import { UserInterface } from "../interface/user.interface";
 import {  Column, Entity, OneToMany, PrimaryGeneratedColumn, Unique } from 'typeorm'
+import { UserRoleDto } from "src/user-role/dto/user-role.dto";
 
 
 @Entity()
@@ -35,7 +36,7 @@ export class User implements UserInterface {
   // userRoles: string[] = ['user'];
 
   @OneToMany(() => UserRole, userRole => userRole.user)
-  userRoles!:UserRole[]
+  userRoles!:UserRoleDto[]
 
 
   static convertToUser(createUserDto: CreateUserDto): User {

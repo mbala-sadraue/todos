@@ -1,6 +1,7 @@
-import { Exclude, Expose } from 'class-transformer';
+import { Exclude, Expose, Transform } from 'class-transformer';
 import { UserInterface } from '../interface/user.interface';
 import { UserRole } from 'src/user-role/entities/user-role.entity';
+import { UserRoleDto } from 'src/user-role/dto/user-role.dto';
 
 export class UserResponseDto implements UserInterface {
   id!: string;
@@ -15,10 +16,12 @@ export class UserResponseDto implements UserInterface {
   salt!: string;
 
   @Exclude()
-  password!:string;
+  password!: string;
 
   constructor(partial: Partial<UserResponseDto>) {
     Object.assign(this, partial);
   }
-  userRoles!: UserRole[];
+
+  @Transform(({ value }) => value?.map((userRole: UserRole) => userRole?.role.name))
+  userRoles!: UserRoleDto[];
 }
