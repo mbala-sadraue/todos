@@ -3,6 +3,8 @@ import { UserService } from './user.service';
 import { UpdateUserDto } from './dto/update-user.dto';
 import { CreateUserDto } from './dto/create-user.dto';
 import { JwtAuthGuard } from 'src/auth/jwt.guard';
+import { Roles } from '../role/decorator/role.decorator';
+import { RoleEnum } from 'src/role/enum/role.enum';
 
 @Controller('user')
 export class UserController {
@@ -17,6 +19,7 @@ export class UserController {
   }
 
   @Get()
+  @Roles([RoleEnum.Admin,RoleEnum.User])
   @UseGuards(JwtAuthGuard)
   findAll() {
     return this.userService.findAll();
@@ -28,6 +31,8 @@ export class UserController {
   }
 
   @Put(':id')
+  @Roles()
+  @UseGuards(JwtAuthGuard)
   update(@Param('id') id: string, @Body() updateUserDto: UpdateUserDto) {
     return this.userService.update(id, updateUserDto);
   }

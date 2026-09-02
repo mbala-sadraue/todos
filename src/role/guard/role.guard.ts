@@ -1,22 +1,23 @@
-import { CanActivate, ExecutionContext } from "@nestjs/common";
+import { CanActivate, ExecutionContext, Injectable } from "@nestjs/common";
 import { Reflector } from "@nestjs/core";
 import { Observable } from "rxjs";
-import { ROLES_KEY } from "../decorator/role.decorator";
-import { RoleEnum } from "../enum/role.enum";
-
-export class RoleGuard  implements CanActivate {
+import { Roles,  } from "../decorator/role.decorator";
 
 
-    constructor(private _reflector: Reflector ) {}    
+@Injectable()
+export class RoleGuard implements CanActivate {
 
 
-    canActivate(context: ExecutionContext):boolean | Promise<boolean> | Observable<boolean> {
+    constructor(private _reflector: Reflector) { }
 
-        const requestRole = this._reflector.getAllAndOverride<RoleEnum[]>(
-            ROLES_KEY,
-            [context.getHandler(), context.getClass()]
-        )
+
+    canActivate(context: ExecutionContext): boolean | Promise<boolean> | Observable<boolean> {
+
+        const requestRole = this._reflector.getAllAndOverride(Roles,[
+            context.getHandler(), 
+            context.getClass()
+            ])
         return true;
     }
-    
+
 }
